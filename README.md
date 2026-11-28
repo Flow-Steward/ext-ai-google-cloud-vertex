@@ -16,6 +16,7 @@ This extension adds Google Cloud Vertex Gemini as a language-model provider in F
 ## What you can do
 
 - **Run agents on Gemini.** Pick a Gemini model for any agent: support assistants, document readers, classifiers, routing agents.
+- **Use workflow files in agent requests.** Attach supported files to Gemini conversations and structured requests. File processing depends on the selected Vertex model and location. Flow Steward continues to pass readable text files, including CSV and Markdown, as bounded text.
 - **Call workflow tools.** Gemini decides which tool to call and with which arguments; Flow Steward runs the tool and gives the result back to the model, keeping Gemini's reasoning context between steps.
 - **Get structured answers.** Ask for a JSON object that matches your schema — an extracted invoice, a lead record, a decision with a reason — and get it validated before the workflow uses it.
 - **See only the models you can use.** Discover lists the Gemini chat models your project can actually call in the location you chose, so every model you add works.
@@ -41,7 +42,7 @@ This extension adds Google Cloud Vertex Gemini as a language-model provider in F
 - A Google Cloud project with a linked billing account. The newest Gemini models need a full paid billing account.
 - The Vertex AI API enabled in the project.
 - Permission to create a service-account JSON key in the project (some organizations restrict it).
-- Flow Steward with LLM provider extensions.
+- Flow Steward 1.11.0 or later.
 
 ## FAQ
 
@@ -68,6 +69,7 @@ This extension connects through Google Cloud with a service account. A Google AI
 ## Links
 
 - [Vertex AI generateContent](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.publishers.models/generateContent)
+- [Vertex AI inline input formats](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/inference#blob)
 - [Locations and the global endpoint](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations)
 - [Function calling](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tools/function-calling)
 - [Flow Steward documentation](https://docs.flowsteward.org)

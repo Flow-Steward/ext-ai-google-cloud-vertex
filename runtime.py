@@ -12,6 +12,54 @@ _PROJECT = re.compile(r"[a-z][a-z0-9-]{4,28}[a-z0-9]|[0-9]{6,20}\Z")
 _LOCATION = re.compile(r"[a-z][a-z0-9-]{0,62}\Z")
 _GOOGLE_OAUTH_ENDPOINT = "https://oauth2.googleapis.com/token"
 
+# MIME types documented for GenerateContent inline input. Vertex decides which
+# of these formats the selected model and deployment can process.
+_INLINE_FILE_MIME_TYPES = frozenset(
+    {
+        "application/msword",
+        "application/pdf",
+        "application/vnd.ms-excel",
+        "application/vnd.ms-powerpoint",
+        "application/vnd.oasis.opendocument.presentation",
+        "application/vnd.oasis.opendocument.spreadsheet",
+        "application/vnd.oasis.opendocument.text",
+        "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.template",
+        "audio/flac",
+        "audio/m4a",
+        "audio/mp3",
+        "audio/mp4",
+        "audio/mpeg",
+        "audio/mpga",
+        "audio/ogg",
+        "audio/pcm",
+        "audio/wav",
+        "audio/webm",
+        "audio/x-aac",
+        "image/heic",
+        "image/heif",
+        "image/jpeg",
+        "image/png",
+        "image/webp",
+        "text/plain",
+        "video/3gpp",
+        "video/avi",
+        "video/flv",
+        "video/mov",
+        "video/mp4",
+        "video/mpeg",
+        "video/mpegps",
+        "video/mpegs",
+        "video/mpg",
+        "video/quicktime",
+        "video/webm",
+        "video/wmv",
+        "video/x-flv",
+    }
+)
+
 
 def _reject_json_constant(_value: str) -> None:
     raise ValueError("invalid JSON number")
@@ -109,6 +157,40 @@ def canonical_message(candidate: dict[str, Any]) -> dict[str, Any]:
     return message
 
 
+def _contains_file_block(content: Any) -> bool:
+    return isinstance(content, list) and any(
+        isinstance(block, dict)
+        and block.get("type") == "file"
+        and {"filename", "mime_type", "base64"}.issubset(block)
+        for block in content
+    )
+
+
+def _user_content_parts(content: Any) -> list[dict[str, Any]]:
+    if isinstance(content, str):
+        return [{"text": content}]
+    if not isinstance(content, list) or not content:
+        raise RuntimeError("capability_mismatch")
+    parts: list[dict[str, Any]] = []
+    for block in content:
+        if not isinstance(block, dict):
+            raise RuntimeError("capability_mismatch")
+        if block.get("type") == "text" and isinstance(block.get("text"), str):
+            parts.append({"text": block["text"]})
+        elif block.get("type") == "file":
+            mime_type, data = block.get("mime_type"), block.get("base64")
+            if (
+                not isinstance(mime_type, str)
+                or mime_type not in _INLINE_FILE_MIME_TYPES
+                or not isinstance(data, str)
+            ):
+                raise RuntimeError("file_input_unsupported")
+            parts.append({"inlineData": {"mimeType": mime_type, "data": data}})
+        else:
+            raise RuntimeError("capability_mismatch")
+    return parts
+
+
 def vertex_messages(messages: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Replay opaque model parts and order all tool results like the calls."""
     result: list[dict[str, Any]] = []
@@ -116,6 +198,9 @@ def vertex_messages(messages: list[dict[str, Any]]) -> list[dict[str, Any]]:
     responses: dict[str, dict[str, Any]] = {}
     for message in messages:
         role = message.get("role")
+        content = message.get("content", "")
+        if role != "user" and _contains_file_block(content):
+            raise RuntimeError("file_input_unsupported")
         if pending and role != "tool":
             raise RuntimeError("capability_mismatch")
         if role == "assistant" and message.get("tool_calls"):
@@ -152,7 +237,7 @@ def vertex_messages(messages: list[dict[str, Any]]) -> list[dict[str, Any]]:
             _, name, upstream_id = matching
             function_response: dict[str, Any] = {
                 "name": name,
-                "response": {"result": message.get("content", "")},
+                "response": {"result": content},
             }
             if upstream_id:
                 function_response["id"] = upstream_id
@@ -161,13 +246,12 @@ def vertex_messages(messages: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 result.append({"role": "user", "parts": [responses[item[0]] for item in pending]})
                 pending.clear()
                 responses.clear()
-        elif role in {"user", "assistant"}:
-            content = message.get("content", "")
+        elif role == "user":
+            result.append({"role": "user", "parts": _user_content_parts(content)})
+        elif role == "assistant":
             if not isinstance(content, str):
                 raise RuntimeError("capability_mismatch")
-            result.append(
-                {"role": "model" if role == "assistant" else "user", "parts": [{"text": content}]}
-            )
+            result.append({"role": "model", "parts": [{"text": content}]})
         else:
             raise RuntimeError("capability_mismatch")
     if pending:
@@ -270,6 +354,8 @@ def build_generate_request(payload: dict[str, Any], *, structured: bool = False)
         for item in messages
         if isinstance(item, dict) and item.get("role") == "system"
     ]
+    if any(_contains_file_block(item) for item in system):
+        raise RuntimeError("file_input_unsupported")
     if any(not isinstance(item, str) for item in system):
         raise RuntimeError("capability_mismatch")
     body: dict[str, Any] = {
@@ -732,6 +818,7 @@ def _failure_response(code: str, *, request_semantics: str) -> dict[str, Any]:
         "invalid_response",
         "invalid_host_envelope",
         "capability_mismatch",
+        "file_input_unsupported",
         "model_unavailable",
         "billing_quota_exceeded",
         "rate_limited",
@@ -743,6 +830,7 @@ def _failure_response(code: str, *, request_semantics: str) -> dict[str, Any]:
         "authentication_error",
         "invalid_configuration",
         "invalid_host_envelope",
+        "file_input_unsupported",
         "model_unavailable",
         "billing_quota_exceeded",
         "rate_limited",

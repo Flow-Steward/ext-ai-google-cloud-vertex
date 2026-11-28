@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Accept supported workflow attachments as inline Vertex AI inputs in chat and structured chat. Requires Flow Steward 1.11.0 or later.
+
 ## 0.1.10
 
 - Discover lists only the Gemini chat models your project can use in the configured location: speech, live audio, image, embedding and other non-chat models are left out, and each remaining model is checked with Google's free token count.

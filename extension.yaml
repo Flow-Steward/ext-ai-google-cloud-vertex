@@ -10,7 +10,7 @@ display_name: Google Cloud Vertex Gemini
 description: |-
   Run Flow Steward agents with Gemini models served through your Google Cloud project using Google Cloud Vertex Gemini. Configure a Google Cloud project, location and service-account credentials, discover Gemini model metadata, then add models that pass Flow Steward's capability verification. Enabled models can supply the language-model responses used by your agents.
 
-  The provider implements text conversations, function calling with tool-result replay, and JSON Schema-guided structured responses through Vertex AI's generateContent API. Responses include the assistant message and token-usage information, with a provider request identifier when available. This makes the integration suitable for agents that reason over text, call workflow tools and return structured results while using a Google Cloud project for access and billing.
+  The provider implements conversations with supported inline attachments, function calling with tool-result replay, and JSON Schema-guided structured responses through Vertex AI's generateContent API. Responses include the assistant message and token-usage information, with a provider request identifier when available. This makes the integration suitable for agents that reason over text and files, call workflow tools and return structured results while using a Google Cloud project for access and billing.
 
   Discovery reads Google's publisher catalog. A listed model may still be unavailable in your location or to your project, so discovery does not establish entitlement. IAM permissions, organization policy, quotas and model access remain Google Cloud settings. This release does not provide image or audio generation, realtime interaction, or Gemini Developer API-key authentication.
 vendor:
@@ -132,7 +132,7 @@ python_requirements:
 runtime:
   contract_version: extension_host_v2
   compatibility:
-    platform_min: 1.4.0
+    platform_min: 1.11.0
   extension_contract_v2:
     llm_provider:
       schema_version: llm_provider_extension_v1
@@ -140,6 +140,8 @@ runtime:
       supplier_label: Google Cloud Vertex
       runtime_mode: subprocess
       credential_provider_key: google_cloud_vertex
+      file_content_blocks: true
+      text_file_fallback: true
       required_provider_secrets:
       - service_account_json
       required_connection_config:
