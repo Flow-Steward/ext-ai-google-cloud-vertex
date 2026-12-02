@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.11
+
+- Update the bundled `cryptography` wheels and CI dependency lock to 51.0.0.
+
 ## 0.1.10
 
 - Discover lists only the Gemini chat models your project can use in the configured location: speech, live audio, image, embedding and other non-chat models are left out, and each remaining model is checked with Google's free token count.

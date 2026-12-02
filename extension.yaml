@@ -4,7 +4,7 @@ lifecycle:
   data_migrations: []
 extension_id: flowsteward.google-cloud-vertex
 kind: tool_provider
-version: 0.1.10
+version: 0.1.11
 release_stage: active
 display_name: Google Cloud Vertex Gemini
 description: |-
@@ -76,10 +76,10 @@ python_requirements:
   - sha256:70f65dd0c2ed79ea2d9776096e9c7d25e398c2c03eb31877753598d201d91784
   - sha256:e5e4785d8a0adeadfbdf75f4efc357911842674651cbafd7e97f69b11ec3cbc6
 - name: cryptography
-  version: 50.0.2
+  version: 51.0.0
   hashes:
-  - sha256:630ebfea3bf689d075f82316324ff7433dc447fe6bc1bfc76524b74b4a9567d2
-  - sha256:79def8d059362e7831389ed3be0ecdf58a89386e1271e35dd9f5af84e81bffd0
+  - sha256:007677e0c867b98b5c94e1e907a8414deb35df684af772cffde4b02b78e898ee
+  - sha256:d377381691102a232e35e8f9a2e43db430e059c62a4b39c747826e630ad694c4
 - name: google-auth
   version: "2.63.1"
   hashes:

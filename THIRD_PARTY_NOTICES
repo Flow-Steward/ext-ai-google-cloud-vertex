@@ -17,11 +17,11 @@ cffi 2.1.1
 charset-normalizer 3.5.3
   License: MIT
   charset_normalizer-3.5.3.dist-info/licenses/LICENSE
-cryptography 50.0.2
+cryptography 51.0.0
   License: Apache-2.0 OR BSD-3-Clause
-  cryptography-50.0.2.dist-info/licenses/LICENSE
-  cryptography-50.0.2.dist-info/licenses/LICENSE.APACHE
-  cryptography-50.0.2.dist-info/licenses/LICENSE.BSD
+  cryptography-51.0.0.dist-info/licenses/LICENSE
+  cryptography-51.0.0.dist-info/licenses/LICENSE.APACHE
+  cryptography-51.0.0.dist-info/licenses/LICENSE.BSD
 google-auth 2.63.1
   License: Apache 2.0
   google_auth-2.63.1.dist-info/licenses/LICENSE
