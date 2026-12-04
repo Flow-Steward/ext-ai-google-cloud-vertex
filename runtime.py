@@ -11,6 +11,7 @@ from typing import Any
 _PROJECT = re.compile(r"[a-z][a-z0-9-]{4,28}[a-z0-9]|[0-9]{6,20}\Z")
 _LOCATION = re.compile(r"[a-z][a-z0-9-]{0,62}\Z")
 _GOOGLE_OAUTH_ENDPOINT = "https://oauth2.googleapis.com/token"
+_GOOGLE_UNIVERSE_DOMAIN = "googleapis.com"
 
 
 def _reject_json_constant(_value: str) -> None:
@@ -47,7 +48,7 @@ def connection(request: dict[str, Any]) -> tuple[str, str, Any]:
             raise ValueError("service account required")
         if (
             info.get("token_uri") != _GOOGLE_OAUTH_ENDPOINT
-            or info.get("universe_domain", "googleapis.com") != "googleapis.com"
+            or info.get("universe_domain", _GOOGLE_UNIVERSE_DOMAIN) != _GOOGLE_UNIVERSE_DOMAIN
         ):
             raise ValueError("untrusted credential endpoint")
         from google.auth import environment_vars
@@ -59,6 +60,8 @@ def connection(request: dict[str, Any]) -> tuple[str, str, Any]:
             environment_vars.GOOGLE_SDK_EXPERIMENTAL_PYTHON_REGIONAL_ACCESS_BOUNDARY_LOOKUP_ENABLED,
             "true",
         )
+        # google-auth requires an explicit universe for Regional Access Boundary lookup.
+        info.setdefault("universe_domain", _GOOGLE_UNIVERSE_DOMAIN)
         credentials = service_account.Credentials.from_service_account_info(
             info, scopes=["https://www.googleapis.com/auth/cloud-platform"]
         )

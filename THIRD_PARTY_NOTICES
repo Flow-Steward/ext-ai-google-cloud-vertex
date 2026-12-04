@@ -17,17 +17,17 @@ cffi 2.1.1
 charset-normalizer 3.5.3
   License: MIT
   charset_normalizer-3.5.3.dist-info/licenses/LICENSE
-cryptography 51.0.0
+cryptography 51.0.1
   License: Apache-2.0 OR BSD-3-Clause
-  cryptography-51.0.0.dist-info/licenses/LICENSE
-  cryptography-51.0.0.dist-info/licenses/LICENSE.APACHE
-  cryptography-51.0.0.dist-info/licenses/LICENSE.BSD
-google-auth 2.63.1
+  cryptography-51.0.1.dist-info/licenses/LICENSE
+  cryptography-51.0.1.dist-info/licenses/LICENSE.APACHE
+  cryptography-51.0.1.dist-info/licenses/LICENSE.BSD
+google-auth 2.63.3
   License: Apache 2.0
-  google_auth-2.63.1.dist-info/licenses/LICENSE
-idna 3.20
+  google_auth-2.63.3.dist-info/licenses/LICENSE
+idna 3.21
   License: BSD-3-Clause
-  idna-3.20.dist-info/licenses/LICENSE.md
+  idna-3.21.dist-info/licenses/LICENSE.md
 jsonschema 4.26.0
   License: MIT
   jsonschema-4.26.0.dist-info/licenses/COPYING
