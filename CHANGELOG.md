@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.12
+
+- Update the bundled wheels and CI dependency lock to `google-auth` 2.63.3, `cryptography` 51.0.1 and `idna` 3.21.
+- Keep Regional Access Boundary lookup enabled for standard Google service-account keys that omit `universe_domain`.
+
 ## 0.1.11
 
 - Update the bundled `cryptography` wheels and CI dependency lock to 51.0.0.
