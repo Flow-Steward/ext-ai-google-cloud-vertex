@@ -1,4 +1,4 @@
 cryptography==51.0.1
-google-auth[requests]==2.63.3
-idna==3.21
+google-auth[requests]==2.63.6
+idna==3.22
 jsonschema==4.26.0
