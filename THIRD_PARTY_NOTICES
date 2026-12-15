@@ -22,12 +22,12 @@ cryptography 51.0.1
   cryptography-51.0.1.dist-info/licenses/LICENSE
   cryptography-51.0.1.dist-info/licenses/LICENSE.APACHE
   cryptography-51.0.1.dist-info/licenses/LICENSE.BSD
-google-auth 2.63.3
+google-auth 2.63.6
   License: Apache 2.0
-  google_auth-2.63.3.dist-info/licenses/LICENSE
-idna 3.21
+  google_auth-2.63.6.dist-info/licenses/LICENSE
+idna 3.22
   License: BSD-3-Clause
-  idna-3.21.dist-info/licenses/LICENSE.md
+  idna-3.22.dist-info/licenses/LICENSE.md
 jsonschema 4.26.0
   License: MIT
   jsonschema-4.26.0.dist-info/licenses/COPYING

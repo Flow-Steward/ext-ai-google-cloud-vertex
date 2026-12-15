@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.13
+
+- Update the bundled `google-auth` and `idna` wheels to 2.63.6 and 3.22.
+- Update development and CI PyYAML to 6.0.5.
+
 ## 0.1.12
 
 - Update the bundled wheels and CI dependency lock to `google-auth` 2.63.3, `cryptography` 51.0.1 and `idna` 3.21.
