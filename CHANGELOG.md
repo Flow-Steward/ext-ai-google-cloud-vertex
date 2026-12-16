@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.14
+
+- Update the bundled wheels and test lock for `google-auth` 2.63.7, `urllib3` 2.8.1.
+
 ## 0.1.13
 
 - Update the bundled `google-auth` and `idna` wheels to 2.63.6 and 3.22.
