@@ -22,9 +22,9 @@ cryptography 51.0.1
   cryptography-51.0.1.dist-info/licenses/LICENSE
   cryptography-51.0.1.dist-info/licenses/LICENSE.APACHE
   cryptography-51.0.1.dist-info/licenses/LICENSE.BSD
-google-auth 2.63.6
+google-auth 2.63.7
   License: Apache 2.0
-  google_auth-2.63.6.dist-info/licenses/LICENSE
+  google_auth-2.63.7.dist-info/licenses/LICENSE
 idna 3.22
   License: BSD-3-Clause
   idna-3.22.dist-info/licenses/LICENSE.md
@@ -56,6 +56,6 @@ rpds-py 2026.9.1
 typing_extensions 4.16.0
   License: PSF-2.0
   typing_extensions-4.16.0.dist-info/licenses/LICENSE
-urllib3 2.8.0
+urllib3 2.8.1
   License: MIT
-  urllib3-2.8.0.dist-info/licenses/LICENSE.txt
+  urllib3-2.8.1.dist-info/licenses/LICENSE.txt
