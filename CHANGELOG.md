@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.15
+
+- Refresh the Pygments development dependency to 2.21.1.
+
 ## 0.1.14
 
 - Update the bundled wheels and test lock for `google-auth` 2.63.7, `urllib3` 2.8.1.
