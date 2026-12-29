@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.16
+
+- Update rpds-py to 2026.12.2 in both Linux runtime packages and repeat the existing package and test checks.
+
 ## 0.1.15
 
 - Refresh the Pygments development dependency to 2.21.1.
